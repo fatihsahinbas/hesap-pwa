@@ -1,0 +1,9 @@
+{
+  "name": "Bütçe Yönetimim",
+  "short_name": "Butcem",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ecf0f1",
+  "theme_color": "#2c3e50",
+  "orientation": "portrait"
+}
