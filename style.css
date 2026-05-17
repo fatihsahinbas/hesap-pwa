@@ -149,3 +149,82 @@ button[type="submit"] {
     color: #7f8c8d;
     text-align: center;
 }
+/* Raporlama Stilleri */
+.rapor-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.rapor-filters select {
+    flex: 2;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+.rapor-filters button {
+    flex: 1;
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.rapor-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+.rapor-card h4 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+.rapor-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+.gelir-rengi { color: #27ae60; font-weight: bold; }
+.gider-rengi { color: #e74c3c; font-weight: bold; }
+.bar-container {
+    background: #ecf0f1;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+.bar-gelir { background: #27ae60; height: 30px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: white; font-size: 0.8rem; }
+.bar-gider { background: #e74c3c; height: 30px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: white; font-size: 0.8rem; }
+.yuzde-baslik { text-align: center; margin-top: 10px; font-weight: bold; }
+@media (max-width: 600px) {
+    .rapor-filters { flex-direction: column; }
+    .bar-gelir, .bar-gider { font-size: 0.7rem; padding-right: 5px; }
+}
+/* Grafik animasyonları */
+.bar-gelir, .bar-gider {
+    transition: width 0.5s ease;
+}
+
+.rapor-card {
+    transition: transform 0.2s;
+}
+
+.rapor-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Responsive düzenleme */
+@media (max-width: 600px) {
+    .rapor-filters {
+        flex-direction: column;
+    }
+    
+    .bar-gelir, .bar-gider {
+        font-size: 0.7rem;
+        padding-right: 5px;
+    }
+}
