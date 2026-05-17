@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hesap Yönetimim</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Bütçe Yönetimi</h1>
+        
+        <div class="card balance">
+            <h3>Mevcut Bütçe</h3>
+            <div class="amount" id="currentBalance">0.00 TL</div>
+        </div>
+
+        <!-- AYLIK BRÜT MAAS KARTI (YENİ) -->
+        <div class="card maas-girisi">
+            <h3>📅 Aylık Brüt Maaşım</h3>
+            <form id="maasForm">
+                <input type="month" id="maasAy" required>
+                <input type="number" id="maasTutar" placeholder="Brüt maaş (TL)" step="0.01" required>
+                <button type="submit">Maaşı Kaydet & Otomatik Gelir Oluştur</button>
+            </form>
+            <div id="sonMaasBilgi" style="font-size:0.8rem; margin-top:8px; color:#555;"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="gelir">➕ Gelir Ekle</button>
+            <button class="tab-btn" data-tab="gider">➖ Gider Ekle</button>
+            <button class="tab-btn" data-tab="liste">📋 Liste</button>
+        </div>
+
+        <!-- Gelir Ekle -->
+        <div id="gelir" class="tab-content active">
+            <form id="gelirForm">
+                <select id="gelirTip" required>
+                    <option value="maas65">Maaş %65 (Ayın 10'u)</option>
+                    <option value="maas35">Maaş %35 (Ayın 25'i)</option>
+                    <option value="ozel">Özel Ders</option>
+                </select>
+                <input type="number" id="gelirTutar" placeholder="Tutar (TL)" step="0.01" required>
+                <input type="date" id="gelirTarih" required>
+                <input type="text" id="gelirAciklama" placeholder="Açıklama (opsiyonel)">
+                <button type="submit">Gelir Ekle</button>
+            </form>
+        </div>
+
+        <!-- Gider Ekle -->
+        <div id="gider" class="tab-content">
+            <form id="giderForm">
+                <select id="giderTip" required>
+                    <option value="standart">Standart Ödeme</option>
+                    <option value="degisken">Değişken Fatura</option>
+                </select>
+                <input type="text" id="giderAd" placeholder="Ödeme adı (kira, elektrik...)" required>
+                <input type="number" id="giderTutar" placeholder="Tutar (TL)" step="0.01" required>
+                <input type="date" id="giderTarih" required>
+                <button type="submit">Gider Ekle</button>
+            </form>
+        </div>
+
+        <!-- Liste -->
+        <div id="liste" class="tab-content">
+            <div class="filter-buttons">
+                <button id="listGelirBtn" class="filter-active">Tüm Gelirler</button>
+                <button id="listGiderBtn">Tüm Giderler</button>
+            </div>
+            <div id="listContainer"></div>
+        </div>
+
+        <div class="info">
+            <small>📍 Ödeme hatırlatmaları: Ödeme günü sabah 09:00'da bildirim gelir.<br>
+            📅 Ayın 10 ve 25'i standart/değişken giderler için özel günlerdir.<br>
+            🤖 Maaş girince %65 ve %35 otomatik eklenir.</small>
+        </div>
+    </div>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
